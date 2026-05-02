@@ -1,0 +1,30 @@
+# Виртуальное окружение
+.venv/
+venv/
+env/
+
+# VS code
+.vscode/
+
+# Python
+__pycache__/
+*.py[cod]
+*.so
+*.egg-info/
+dist/
+build/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Данные
+data/raw/
+data/processed/
+
+# Настройки VS Code
+.vscode/settings.json
+.vscode/.ropeproject
+
+# Файлы ОС
+.DS_Store
+Thumbs.db
