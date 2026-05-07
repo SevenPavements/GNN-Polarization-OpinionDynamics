@@ -96,7 +96,7 @@ class PolRegGNN(nn.Module):
     """
     Сеть поляризованной динамики мнений.
     Содержит K слоёв PolarizedConv, затем линейный выходной слой для регрессии.
-    Выход: предсказанное мнение (скаляр) каждого узла.
+    Выход: предсказанное мнение каждого узла.
     """
     def __init__(self, in_channels=1, hidden_channels=64, num_layers=2,
                  dropout=0.5, heads=4):
@@ -116,7 +116,7 @@ class PolRegGNN(nn.Module):
             )
 
         # Выходной слой: из скрытого представления в скаляр
-        self.reg_head = nn.Linear(hidden_channels, 1)
+        self.reg_head = nn.Linear(hidden_channels, in_channels)
 
         self.reset_parameters()
 
@@ -140,5 +140,5 @@ class PolRegGNN(nn.Module):
             h = h_new
 
         # Финальное предсказание (мнение на следующем шаге)
-        out = self.reg_head(h)     # (N, 1)
-        return out.squeeze(-1)     # (N,)
+        out = self.reg_head(h)     # (N, n_channels)
+        return out

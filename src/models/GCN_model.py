@@ -10,13 +10,13 @@ class GCNRegression(nn.Module):
         x: тензор (N, in_channels) – мнения (по умолчанию 1 признак)
         edge_index: тензор (2, E) – рёбра графа
     Возвращает:
-        предсказанные мнения (N, 1)
+        предсказанные мнения (N, in_channels)
     """
     def __init__(self, in_channels=1, hidden_channels=64, dropout=0.5):
         super().__init__()
         self.conv1 = GCNConv(in_channels, hidden_channels)
         self.conv2 = GCNConv(hidden_channels, hidden_channels)
-        self.reg_head = nn.Linear(hidden_channels, 1)
+        self.reg_head = nn.Linear(hidden_channels, in_channels)
         self.dropout = nn.Dropout(dropout)
 
     def forward(self, x, edge_index):
@@ -30,5 +30,5 @@ class GCNRegression(nn.Module):
         x = F.relu(x)
 
         # Линейный слой для получения скалярного прогноза
-        out = self.reg_head(x)   # (N, 1)
-        return out.squeeze(-1)   # (N,) для удобства вычисления MSE
+        out = self.reg_head(x)   # (N, in_channels)
+        return out

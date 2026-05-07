@@ -34,7 +34,7 @@ class GATRegression(nn.Module):
             dropout=attn_dropout,
             concat=True   # конкатенируем выходы голов
         )
-        self.reg_head = nn.Linear(hidden_channels, 1)
+        self.reg_head = nn.Linear(hidden_channels, in_channels)
         self.dropout = nn.Dropout(dropout)
 
     def forward(self, x, edge_index):
@@ -45,4 +45,4 @@ class GATRegression(nn.Module):
         x = self.dropout(x)
 
         out = self.reg_head(x)
-        return out.squeeze(-1)
+        return out

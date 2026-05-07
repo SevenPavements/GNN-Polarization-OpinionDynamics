@@ -12,7 +12,7 @@ class GraphSAGERegression(nn.Module):
         super().__init__()
         self.conv1 = SAGEConv(in_channels, hidden_channels, aggr='mean')
         self.conv2 = SAGEConv(hidden_channels, hidden_channels, aggr='mean')
-        self.reg_head = nn.Linear(hidden_channels, 1)
+        self.reg_head = nn.Linear(hidden_channels, in_channels)
         self.dropout = nn.Dropout(dropout)
 
     def forward(self, x, edge_index):
@@ -24,4 +24,4 @@ class GraphSAGERegression(nn.Module):
         x = F.relu(x)
 
         out = self.reg_head(x)
-        return out.squeeze(-1)
+        return out
