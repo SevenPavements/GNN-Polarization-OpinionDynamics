@@ -54,8 +54,7 @@ class PolarizedConv(MessagePassing):
         # Вычисляем коэффициенты внимания (без знака)
         alpha_src = (x_src * self.att_src).sum(dim=-1)   # (N, H)
         alpha_dst = (x_dst * self.att_dst).sum(dim=-1)
-        alpha = (alpha_src + alpha_dst) / 2.0            # эвристика среднего
-        edge_weights = self.leaky_relu(alpha)
+        edge_weights = self.leaky_relu(alpha_src+alpha_dst)
 
         # Нормализуем веса через softmax по соседям
         edge_weights = softmax(edge_weights, edge_index[1])  # (E, H)
