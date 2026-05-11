@@ -18,8 +18,8 @@ build/
 .ipynb_checkpoints/
 
 # Данные
-data/raw/
-data/processed/
+# data/raw/
+# data/processed/
 
 # Настройки VS Code
 .vscode/settings.json

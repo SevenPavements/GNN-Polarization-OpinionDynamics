@@ -72,7 +72,7 @@ class PolarizedConv(MessagePassing):
         # Вызываем механизм MessagePassing
         out = self.propagate(edge_index, x=(x_src, x_dst),
                              signed_weights=signed_weights, x_self=x_self)
-        # out: (N, H*out_channels), т.к. heads конкатенируются
+        # out: (N, H*out_channels), т. к. heads конкатенируются
         return out
 
     def message(self, x_j, x_i, signed_weights):
@@ -97,7 +97,7 @@ class PolRegGNN(nn.Module):
     Содержит K слоёв PolarizedConv, затем линейный выходной слой для регрессии.
     Выход: предсказанное мнение каждого узла.
     """
-    def __init__(self, in_channels=1, hidden_channels=64, num_layers=2,
+    def __init__(self, in_channels=1, hidden_channels=8, num_layers=2,
                  dropout=0.5, heads=4):
         super().__init__()
         self.num_layers = num_layers

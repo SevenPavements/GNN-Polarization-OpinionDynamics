@@ -1,0 +1,8 @@
+{
+  "num_nodes": 100,
+  "num_timesteps": 30,
+  "num_features": 12,
+  "train_len": 17,
+  "val_len": 5,
+  "test_len": 7
+}
