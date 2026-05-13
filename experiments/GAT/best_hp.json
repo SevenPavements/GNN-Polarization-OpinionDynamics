@@ -1,0 +1,7 @@
+{
+  "hidden": 16,
+  "heads": 8,
+  "dropout": 0.0,
+  "attn_drop": 0.2,
+  "lr": 0.01
+}

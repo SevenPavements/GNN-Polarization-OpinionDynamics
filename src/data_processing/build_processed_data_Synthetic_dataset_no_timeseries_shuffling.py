@@ -8,8 +8,8 @@ import os
 def load_edges(edges_path):
     """Загружает статический граф из edges.csv, возвращает edge_index в формате torch_geometric."""
     df = pd.read_csv(edges_path)  # колонки source, target, type
-    src = df['source'].values
-    dst = df['target'].values
+    src = df['source'].values - 1
+    dst = df['target'].values - 1
     # Т.к. граф ненаправленный и в файле только src < dst, добавляем обратные рёбра
     edge_index = torch.tensor(
         np.concatenate([np.stack([src, dst], axis=0),
