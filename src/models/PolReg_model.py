@@ -134,7 +134,7 @@ class PolRegGNN(nn.Module):
                     in_channels=hidden_channels,
                     out_channels=hidden_channels,   # сохраняем размерность
                     heads=heads,
-                    opinion_dim=in_channels,        # размерность исходных мнений
+                    # opinion_dim=in_channels,        # размерность исходных мнений
                     dropout=dropout
                 )
             )
