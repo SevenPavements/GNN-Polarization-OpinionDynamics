@@ -12,6 +12,18 @@
 - Оценка точности прогноза и сохранения коллективных свойств (вариативность, поляризация).
 - Ноутбуки ipynb с анализом синтетического датасета и результатов обучения моделей
 
+## Установка и зависимости
+
+Рекомендуется использовать Python 3.10+ и виртуальное окружение.
+
+```bash
+git clone https://github.com/SevenPavements/GNN-Polarization-OpinionDynamics.git
+cd GNN-Polarization-OpinionDynamics
+python -m venv .venv
+source .venv/bin/activate   # или .venv\Scripts\activate для Windows
+pip install -r requirements.txt
+```
+
 ## Подготовка данных
 
 Исходные данные находятся в `data/raw/Synthetic_raw/`. Чтобы создать обучающий, валидационный и тестовый наборы, выполните:
